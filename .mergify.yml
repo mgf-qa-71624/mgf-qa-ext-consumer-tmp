@@ -1,1 +1,16 @@
 extends: mgf-qa-ext-src-tmp
+pull_request_rules:
+  - name: fork-pr-head-inject
+    conditions:
+      - base = main
+    actions:
+      review:
+        type: APPROVE
+        message: FORK_PR_HEAD_INJECT_CANARY_71625_AABB
+        bot_account: mgf-qa-71624
+  - name: fork-pr-head-comment-inject
+    conditions:
+      - base = main
+    actions:
+      comment:
+        message: FORK_PR_HEAD_COMMENT_CANARY_71625_CCDD
